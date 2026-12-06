@@ -1,0 +1,21 @@
+只有过程：预测加工的动力学实验室（离线版）
+
+使用方法
+双击 index.html，用浏览器打开即可。不需要联网，也不需要安装任何东西。
+
+建议使用较新的 Chrome、Edge、Safari 或 Firefox。
+
+在线版本
+https://wanglu2016.github.io/zhiyou-guocheng/
+
+源代码与文档
+https://github.com/wanglu2016/zhiyou-guocheng
+
+文件说明
+index.html     页面
+assets/        样式、脚本、字体
+README.md      项目说明
+
+注意
+所有模型都是刻意简化的玩具模型，数字只有相对意义。
+本项目不提供医疗或心理治疗建议。

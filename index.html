@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>只有过程：预测加工的动力学实验室</title>
+<meta name="description" content="把“状态”“储存”“触发”这些静态的词打开，还原成产生它们的过程。一个从预测加工理论出发、往前推的中文交互实验室：每一章都有一个在浏览器里实时运行的模型。">
+<meta property="og:title" content="只有过程：预测加工的动力学实验室">
+<meta property="og:description" content="从预测加工理论出发，把静态的心理学词汇还原成可以运行、可以推翻的过程。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wanglu2016.github.io/zhiyou-guocheng/assets/og.png">
+<meta name="theme-color" content="#edf0f1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="page">
+
+<nav class="rail" aria-label="目录">
+  <a class="brand" href="#top">只有过程</a>
+  <ol>
+    <li><a href="#c0"><span class="n">〇</span><span class="t">这是什么</span></a></li>
+    <li><a href="#c1"><span class="n">一</span><span class="t">精度加权</span></a></li>
+    <li><a href="#c2"><span class="n">二</span><span class="t">三种“不确定”</span></a></li>
+    <li><a href="#c3"><span class="n">三</span><span class="t">预警闭环</span></a></li>
+    <li><a href="#c4"><span class="n">四</span><span class="t">振荡是关系</span></a></li>
+    <li><a href="#c5"><span class="n">五</span><span class="t">崩塌与重分配</span></a></li>
+    <li><a href="#c6"><span class="n">六</span><span class="t">过去不是存档</span></a></li>
+    <li><a href="#c7"><span class="n">七</span><span class="t">偏好的漂移</span></a></li>
+    <li><a href="#c8"><span class="n">八</span><span class="t">行为不是单位</span></a></li>
+    <li><a href="#c9"><span class="n">九</span><span class="t">状态是慢过程</span></a></li>
+    <li><a href="#c10"><span class="n">十</span><span class="t">往前推</span></a></li>
+    <li><a href="#ref"><span class="n">附</span><span class="t">术语与文献</span></a></li>
+  </ol>
+  <p class="rail-foot"><a href="https://github.com/wanglu2016/zhiyou-guocheng">源代码与说明</a></p>
+</nav>
+
+<main id="top">
+
+<section class="hero" id="hero" aria-label="开篇">
+  <canvas aria-label="由许多点组成的一条线。点持续向右流动，每一点都被拉回到线附近。"></canvas>
+  <div class="hero-text">
+    <h1>只有过程</h1>
+    <p class="sub">预测加工的动力学实验室</p>
+  </div>
+  <div class="hero-ctl">
+    <p class="hint">这条线看起来是静止的，其实由几千次持续的“重新确认”组成。用鼠标或手指划过它，再按“停止确认”。</p>
+    <button class="btn toggle-confirm" type="button">停止确认</button>
+    <button class="btn reset-line" type="button">复原</button>
+    <span class="meter">精度</span>
+  </div>
+</section>
+
+<!-- 〇 -->
+<section class="chapter" id="c0">
+  <header class="ch-head"><span class="ch-num">〇</span><h2>这是什么</h2><p class="ch-sub">把静态的词打开，还原成过程</p></header>
+  <div class="prose">
+    <p class="lead">预测加工（predictive processing，下文简称 PP）把心智描述为一个分层的预测系统：上层不断向下发出预测，下层把预测与输入之差——预测误差——向上传递；每一处误差能有多大影响，取决于系统给它的<strong>精度</strong>。</p>
+    <p>PP 的数学里没有“状态”这一项，只有预测向下流、误差向上流、精度决定谁说了算。可我们谈论心智时用的词——“一种情绪”“一个信念”“被触发”“储存的创伤”“我就是这样的人”——几乎都是静态的。</p>
+    <p>这个项目只做一件事：把这些静态的词一个个打开，还原成产生它们的过程，并且让每个过程都在你眼前跑起来。它从 PP 出发，但不停在 PP 已有的表述上；凡是往前推的地方，都会标明。</p>
+    <p>每一章都有一个实时运行的小模型。它们是刻意简化的玩具模型，目的不是拟合数据，而是让一个论断的结构变得看得见、能被你推翻。</p>
+    <p class="claim der">开头那条线就是第一个例子。它的稳定不是一种状态，而是成千上万次几乎相同的重新确认；停止确认，它就开始散开。持续扰动同一个地方，它会慢慢弯过去，不需要任何“重大事件”。</p>
+  </div>
+  <div class="legend" aria-label="图例">
+    <div><i class="lg-std"></i>标准：PP 文献中的成熟表述</div>
+    <div><i class="lg-der"></i>推论：从 PP 出发、本项目推出的表述</div>
+    <div><i class="lg-spec"></i>推测：可检验，但还没有直接证据</div>
+    <div><i class="lg-prior"></i>预测、先验</div>
+    <div><i class="lg-evid"></i>输入、证据</div>
+    <div><i class="lg-err"></i>预测误差</div>
+    <div><i class="lg-int"></i>高层的整合</div>
+    <div><i class="lg-mut"></i>没有被看到的部分</div>
+    <div><i class="lg-w"></i>笔画越粗，精度越高</div>
+  </div>
+  <div class="prose">
+    <p>正文左侧的线型标出论断的把握程度，和图里“精度＝笔画粗细”是同一个约定：越实，越有把握。</p>
+  </div>
+</section>
+
+<!-- 一 -->
+<section class="chapter" id="c1">
+  <header class="ch-head"><span class="ch-num">一</span><h2>精度加权</h2><p class="ch-sub">一次推断的解剖</p></header>
+  <div class="prose">
+    <p class="claim std">PP 里最基本的运算只有一步。先验给出预测，输入带来证据，两者之差是预测误差；误差以多大幅度修正预测，取决于两边各自的精度——方差的倒数，可以理解为“这个信号有多可靠”。</p>
+    <aside class="note"><b>精度</b>在 PP 里也常被解读为注意：给某个误差流更高的精度，就是更注意它（Feldman 与 Friston 2010）。</aside>
+    <p class="claim std">修正后的信念（后验）落在先验和输入之间，位置由两者的精度按比例决定。权重天然归一：先验的精度占比一小，证据的分量自动变大。这不需要任何额外机制，它就是加权平均的定义。第五章会用到这一点。</p>
+  </div>
+  <figure class="lab" id="lab-weight">
+    <p class="lab-title">一次推断：拖动青色的输入点</p>
+    <div class="lab-view"><div class="cv"><canvas></canvas></div></div>
+    <div class="lab-side"></div>
+    <figcaption>三条曲线分别是先验、输入和后验的概率分布，线越粗、越窄，精度越高。底部朱红线段是预测误差，黑色箭头是这一次实际的修正。</figcaption>
+  </figure>
+  <p class="try-h">试试看</p>
+  <ol class="try">
+    <li>把先验精度拉到最高，再把输入拖得很远：误差很大，修正却很小。</li>
+    <li>按几次“先验精度减半”：输入没动，证据的分量自己涨了上去。</li>
+  </ol>
+  <div class="prose">
+    <p class="claim der">第一条是一个最小的模型，说明为什么高精度的先验通常不出现在意识里：它不是被思考的对象，而是思考的介质——不被质疑，只决定别的东西怎么被看。只有当它的精度开始变化，它才会作为“问题”浮现。</p>
+  </div>
+</section>
+
+<!-- 二 -->
+<section class="chapter" id="c2">
+  <header class="ch-head"><span class="ch-num">二</span><h2>三种“不确定”</h2><p class="ch-sub">精度不只有取值，还有形态</p></header>
+  <div class="prose">
+    <p class="claim der">一个人说“我不确定”“我很动摇”，可能指的是动力学上完全不同的几件事。精度不只有一个取值，它随时间变化的形态同样重要：</p>
+    <ul>
+      <li><strong>稳态高精度</strong>：先验长期稳定，只有小幅的正常波动。它作为思考的介质运行，不被注意。</li>
+      <li><strong>稳态低精度</strong>：先验长期偏弱，也只有小幅波动。主观上是模糊、没兴趣、懒得想。</li>
+      <li><strong>高振幅振荡</strong>：精度在短时间里大幅反复变化。同一套表征在不同时刻以不同的权重运行，连续的评估给出不一致的输出。主观上是拉扯、想不清、痛苦。</li>
+    </ul>
+    <p class="claim std">还有一种容易混进来的：稳定地相信“这个世界很多变”。计算精神病学里的分层高斯滤波器（HGF）把它放在单独的一层，叫波动性（volatility）。它让先验精度变低、学习变快，但它本身是稳定的。</p>
+    <aside class="note">Mathys 等（2011）提出的 HGF，把“对某个量的不确定”和“这个量变化得有多快”分到不同层级去估计。</aside>
+    <p class="claim der">所以“稳态低精度”还要再分。如果低的只是先验、感觉精度却高，那是一个警觉、学得快的系统，比如一个相信市场多变的交易员；如果先验和感觉的精度都低，那才是淡漠。前者投入，后者抽离，区别在总精度。</p>
+  </div>
+  <figure class="lab" id="lab-regime">
+    <p class="lab-title">同一个问题，问很多次</p>
+    <div class="lab-view">
+      <div class="cv"><p class="cv-cap">精度随时间：靛蓝为先验精度，青色为感觉精度</p><canvas class="c-prec"></canvas></div>
+      <div class="cv"><p class="cv-cap">每一刻对同一个问题的回答：证据被采纳的比例</p><canvas class="c-out"></canvas></div>
+      <div class="cv"><p class="cv-cap">效价：置信度上升为正，塌落为负</p><canvas class="c-val"></canvas></div>
+    </div>
+    <div class="lab-side"></div>
+    <figcaption>问题、证据和先验的内容始终不变，变的只有精度。效价按 Hesp 等（2021）的思路，取置信度（后验精度）的变化率。</figcaption>
+  </figure>
+  <div class="prose">
+    <p class="claim der">比较两种“低”：稳态低精度的拉扯感接近零，它是平的，不是痛的。振荡的痛苦不来自精度低，而来自精度一再塌落。</p>
+    <p class="claim der">这也重新框定了哀悼、被撼动、左右为难。它们不必是不同的情绪类别；在动力学上，它们共同的特征是一组相关先验进入了高振幅的精度振荡。第四章会把这个说法再改写一次。</p>
+    <p class="claim spec">当一个人说“我不知道该怎么想”，先分清是哪一种。稳态低精度需要的是证据或兴趣；振荡需要的往往是时间和稳定。在振荡中继续输入强证据，有时只会把振幅推得更大。</p>
+  </div>
+</section>
+
+<!-- 三 -->
+<section class="chapter" id="c3">
+  <header class="ch-head"><span class="ch-num">三</span><h2>预警闭环</h2><p class="ch-sub">想象如何冒充证据</p></header>
+  <div class="prose">
+    <p>有一类高层先验是预警：“接近这种情况，会出事。”人们常说“一想到它就紧张”，好像念头直接抬高了警报。</p>
+    <p class="claim der">实际的路径是一个闭环。rollout（对可能轨迹的内部模拟）采样到一条接近阈值的轨迹，身体随即出现紧绷、屏息、胃部发紧；这些反应作为输入信号上行，正好符合预警先验的预测，于是抬高了它的精度；精度更高的预警先验在下一步把 rollout 引向别处——去想对方的缺点、想别的事、分心。</p>
+    <p class="claim der">没有身体这一步，模拟本身不会提高预警的精度。更一般地说，生成模型里的因果大多不是“高层直接调节低层”，而是先改变某种输出，输出再作为信号被接收。PP 里本来就只有预测和误差在流动。</p>
+  </div>
+  <div class="loop" id="loop-svg" aria-label="预警闭环示意图"></div>
+  <div class="prose">
+    <p>这个环路里藏着两个不容易看到的问题。</p>
+    <p class="claim spec"><strong>一，证据是自产的。</strong>身体反应是先验自己经由 rollout 制造出来的——主动推理里，内感受预测本来就是靠自主神经反射去“实现”的——却被当作外来证据，回头支撑生成它的先验。系统处理自产信号本来有办法：感觉衰减，所以人挠不了自己的痒。如果自产的唤醒没有被打折扣，同一份信息就会被反复计入。</p>
+    <aside class="note">感觉衰减：Blakemore、Wolpert 与 Frith（1998）。信息在环路里被重复计数导致过度自信：Jardri 与 Denève（2013）的“循环推理”。临床上的“我感到焦虑，所以一定有危险”：Arntz 等（1995）。</aside>
+    <p class="claim der"><strong>二，routing 造成截尾采样。</strong>routing 恰好发生在唤醒升到足以推高警报的那一刻。于是预警先验收到的永远只是唤醒曲线的上升段。它看不到下降段：靠近了，唤醒到顶，然后自己回落，什么坏事也没有发生。</p>
+  </div>
+  <figure class="lab" id="lab-alarm">
+    <p class="lab-title">一次又一次地接近：灰色虚线是没有被看到的部分</p>
+    <div class="lab-view">
+      <div class="cv"><p class="cv-cap">这一次接近中的唤醒</p><canvas class="c-trial"></canvas></div>
+      <div class="cv"><p class="cv-cap">预警先验的强度，逐次</p><canvas class="c-prior"></canvas></div>
+    </div>
+    <div class="lab-side"></div>
+    <figcaption>每次接近，唤醒都由预警先验驱动，先升后降；预期出事的时刻在峰值处。回避模式下，唤醒一越过 routing 阈值，模拟就被引向别处，后半段不再被看到。只有走过“预期出事的时刻”且什么也没发生，先验才会收到反证。</figcaption>
+  </figure>
+  <p class="try-h">试试看</p>
+  <ol class="try">
+    <li>回避模式，自产信号折扣为 0，按“连续接近”：预警先验一路上涨，而坏事一次也没发生过。</li>
+    <li>把折扣调到 1：上涨停了，但也不下降。回路被封住，只是不再自我加强。</li>
+    <li>切到“暴露”：曲线第一次被完整看到，青色的下降段出现，先验开始回落。</li>
+    <li>重置后勾选“对照”：同样的身体，routing 只晚一点。看两条线怎样分开。</li>
+  </ol>
+  <div class="prose">
+    <p class="claim der">注意“预警先验的强度”那张图里的水平虚线，它是临界点。先验强到让唤醒峰值越过阈值，routing 就会发生，先验从此只会被确认；低于它，曲线能走完，先验就会被纠正。所以 routing 阈值不只决定某一次的体验，它决定系统落在哪一边。</p>
+    <p class="claim der">这样看，回避的自我封闭不需要动机层面的解释（“他害怕面对”），它是采样结构的产物。暴露的要点也不在“习惯化”，而在禁止 routing、让曲线走完，让先验第一次看到完整的数据——Craske 等（2014）的抑制学习取向所强调的“预期违背”。</p>
+    <p class="claim spec">可检验的推论：两个身体反应性相同的人，routing 相对唤醒曲线发生得越早，越容易跨过临界点。决定走向的是时机，不是强度。</p>
+    <p class="claim der">最后要修正一句常见的话：“rollout 只是模拟，不是证据。”模拟其实能改变信念——离线回放、推演、证明，都能在没有新数据时改变精度，那是推理通道：把已有信息的蕴涵算出来。身体通道的特别之处在于，它让模拟的产物以外来信号的身份流回来。<strong>身体回路，是想象冒充证据的通道。</strong></p>
+  </div>
+</section>
+
+<!-- 四 -->
+<section class="chapter" id="c4">
+  <header class="ch-head"><span class="ch-num">四</span><h2>振荡是关系</h2><p class="ch-sub">以哀悼为例</p></header>
+  <div class="prose">
+    <p class="claim der">第二章把振荡写成“某条先验的精度在振荡”。更准确的写法也许是：振荡是一组相互竞争的假设之间的相对精度关系。</p>
+    <p class="claim std">PP 对双眼竞争的解释给了现成的模板。两只眼睛看到不同的图像时，知觉会在两者之间来回切换：占主导的假设解释了一部分输入，留下它解释不了的残差；残差累积，另一个假设占优，如此往复。没有裁判，只有残差和权重。</p>
+    <aside class="note">Hohwy、Roepstorff 与 Friston（2008）。下面的竞争模型采用知觉双稳研究中常用的形式：相互抑制、缓慢适应，加上噪声（Shpiro 等 2009）。</aside>
+    <p class="claim der">放到哀悼上：“她在”沉积得极深，被无数线索预测——傍晚门锁的声音、第二副碗筷、想分享给她的消息。“她不在”是新的，精度来自少数但极强的证据。每个线索出现，都把“她在”的预测重新激活，然后被违背。</p>
+    <p class="claim der"><strong>痛苦不来自不确定。它来自两件都很确定的事不能同时成立。</strong></p>
+  </div>
+  <figure class="lab" id="lab-rival">
+    <p class="lab-title">一次发作的内部：两个假设的竞争</p>
+    <div class="lab-view">
+      <div class="cv"><p class="cv-cap">两个假设的活动强度（靛蓝：她在；灰：她不在）</p><canvas class="c-riv"></canvas></div>
+      <div class="cv"><p class="cv-cap">效价：每次翻转都是一次置信度的塌落</p><canvas class="c-rv"></canvas></div>
+    </div>
+    <div class="lab-side"></div>
+    <figcaption>两个假设互相抑制，占主导的一方会慢慢“疲劳”（适应），于是交替出现。高层整合削弱互斥：两个表征可以同时活跃，不再翻转。</figcaption>
+  </figure>
+  <div class="prose">
+    <p class="claim der">竞争的结束不一定是一方胜出。当一个更高层的假设能同时容纳两边的预测——哀悼研究称之为“持续联结”——互斥就松开了。Stroebe 与 Schut 的双过程模型认为，在丧失导向和恢复导向之间来回摆动本身是适应性的；竞争模型给出一个理由：摆动正是迫使两个模型发生接触的过程。</p>
+    <aside class="note">持续联结：Klass、Silverman 与 Nickman（1996）。双过程模型：Stroebe 与 Schut（1999）。“既知道她走了，又在某个层面相信她还在”：O’Connor（2022）。</aside>
+    <p>把时间尺度拉长到两年。下面的模型里，每天会出现一些线索；一个线索被经历时，如果两个假设发生了接触，“她不在”就多学会一点怎样预测这个线索，高层的整合假设也长一点。</p>
+  </div>
+  <figure class="lab stack" id="lab-grief">
+    <p class="lab-title">两年：线索空间的遍历</p>
+    <div class="lab-view">
+      <div class="two">
+        <div class="lab-side g-side"></div>
+        <div class="g-cuewrap"><p class="cv-cap">线索空间：填充表示“她不在”已经能预测这个线索到什么程度</p><canvas class="c-cues"></canvas></div>
+      </div>
+      <div class="cv"><p class="cv-cap">每天的痛苦强度（朱红，纵轴为平方根刻度，便于看清后期的小波动）与整合假设的强度（赭）。浅灰线是其余情形</p><canvas class="c-g"></canvas></div>
+      <div class="cv"><p class="cv-cap">每天谁占主导（靛蓝：她在；灰青：她不在；赭：整合）。点击任意一天，上面的竞争图会切换成那一天</p><canvas class="c-strip"></canvas></div>
+    </div>
+    <figcaption>纪念日类的线索一年只出现一次，所以要一年才被走过一遍。这是一个日尺度的模型：每个线索事件带来的痛苦，正比于“她在”对它的预测还剩多少，乘以丧失的确定性，再减去整合假设吸收掉的部分。</figcaption>
+  </figure>
+  <p class="try-h">试试看</p>
+  <ol class="try">
+    <li>看第一年里那几根高峰：第一个春节、第一个她的生日、第一个纪念日。每个“第一次”都是那个线索第一次在新的配置下被处理。</li>
+    <li>选“搬家”：第 120 天起家里的线索消失，眼下的痛苦降了下来；第 500 天回一次旧居，没被修订的角落一下子复燃。</li>
+    <li>依次比较“沉积浅”和“已有高层框架”：两种都恢复得快，原因却不同。再看“线索稀疏”和“模糊丧失”：每天轻一些，却拖得更久。</li>
+    <li>点击日条上颜色来回跳的那段日子，看那一天的竞争。</li>
+  </ol>
+  <div class="prose">
+    <p class="claim der">时间之所以必需，不只是因为振幅要衰减，还因为线索空间要被遍历。哀悼持续多久，部分取决于环境里线索出现的规律，而不只取决于内部参数。</p>
+    <p class="claim spec">移走线索会降低眼下的振荡，却留下没被修订的角落，日后线索重现时会“意外”复燃。Shear 把回避看作延长哀伤的维持因素，与此相合。</p>
+    <p class="claim der">“很快走出来”至少有两个互相独立的来源：沉积浅；或者高层早已有一个容纳了有限性的模型——信仰、早已与死亡和解、早就存在的持续联结。后一种与依恋深浅无关。Bonanno 等关于丧亲后韧性的前瞻研究也发现，恢复快的人并不能用依恋更浅来解释。</p>
+    <p class="claim spec">模型还给出一个不那么直观的结果：线索稀疏、或者丧失本身不确定（“模糊丧失”），每天的痛苦更轻，持续却更久。前者是因为线索空间要更久才走得完；后者是因为“她不在”的精度不够，推不动修订。痛得轻和走得快，是两回事。</p>
+    <p class="claim spec">日条上“她在”和“她不在”交替占主导的那段日子，是复杂系统里临界转变之前的“闪烁”（见第九章）。如果这个读法对，闪烁的增多应当先于哀悼的转折出现，而且原则上可以测量。</p>
+  </div>
+</section>
+
+<!-- 五 -->
+<section class="chapter" id="c5">
+  <header class="ch-head"><span class="ch-num">五</span><h2>崩塌与重分配</h2><p class="ch-sub">多速率，以及要不要“精度预算”</p></header>
+  <div class="prose">
+    <p class="claim der">当一片前瞻性表征的共同外部支撑消失——一段关系结束、一个计划取消——这些表征的精度同时失去支撑。“rollout 崩塌”和“一片先验的精度同步变化”是同一件事的两种描述层次。</p>
+    <p class="claim der">但“同步”要加限定。越具体的表征越依赖持续输入，变得越快；越高层的表征有越多内部一致性的支撑，变得越慢；最深的自我结构通常只被轻微扰动，除非事件触及它的核心支撑。崩塌是一个多速率展开的过程，层与层之间的不一致在调整期持续存在。</p>
+  </div>
+  <figure class="lab" id="lab-collapse">
+    <p class="lab-title">三个层级，三种速度</p>
+    <div class="lab-view"><div class="cv"><canvas class="c-col"></canvas></div></div>
+    <div class="lab-side"></div>
+    <figcaption>第 0 天，外部支撑消失。三条靛蓝线是三个层级的精度，各自以不同的时间常数趋向新的值；朱红线是相邻层级之间的不一致，也就是调整期持续产生的误差。</figcaption>
+  </figure>
+  <div class="prose">
+    <p>崩塌之后常见两个现象：对什么都敏感；被确定性的东西吸引——熟悉的低阻力行为、确定的决定、简化的叙事。一种说法是“精度预算守恒”：释放出来的精度需要找地方着陆。</p>
+    <p class="claim der">但标准 PP 和主动推理的形式化里没有精度守恒律，而且这两个现象都有更省事的解释。第一章已经看到：后验是按精度加权的平均，权重天然归一。高层先验的精度一降，下层误差的相对分量就自动上升。</p>
+    <p class="claim der">更重要的是，两种解释给出<strong>不同的预测</strong>。守恒说预测敏感性泛化：释放出的精度可以落到任何地方。相对精度说预测敏感性集中在原先由崩塌的先验负责预测的那些领域。</p>
+  </div>
+  <figure class="lab" id="lab-budget">
+    <p class="lab-title">崩塌之后，对哪些东西变敏感</p>
+    <div class="lab-view"><div class="two"><div class="cv"><p class="cv-cap">守恒说</p><canvas class="c-b1"></canvas></div><div class="cv"><p class="cv-cap">相对精度说</p><canvas class="c-b2"></canvas></div></div></div>
+    <div class="lab-side"></div>
+    <figcaption>格子的深浅是对该领域预测误差的敏感性（证据权重），朱红框表示比崩塌前明显升高。带下划线的四格原本由那段关系负责预测。</figcaption>
+  </figure>
+  <div class="prose">
+    <p class="claim std">第二个现象也有原生的解释。主动推理里，选择行动时要综合两样东西：习惯（过去常做什么），以及期望自由能（这样做预计会怎样）；后者前面乘着一个精度 γ，代表系统对自己行动模型的信心。</p>
+    <aside class="note">策略的先验约为 σ(ln E − γG)：E 是习惯，G 是期望自由能，σ 是 softmax（Friston 等 2016）。</aside>
+  </div>
+  <figure class="lab" id="lab-habit">
+    <p class="lab-title">信心下降时，谁会胜出</p>
+    <div class="lab-view"><div class="cv"><canvas class="c-h"></canvas></div></div>
+    <div class="lab-side"></div>
+    <figcaption>条形长度是每个行动被选中的概率。细刻度是习惯本身的分量。</figcaption>
+  </figure>
+  <div class="prose">
+    <p class="claim der">γ 一降，习惯就接管。这不是“想逃避”，而是对自己行动模型的信心下降时，过去最常做的事自动胜出。“精度需要着陆点”这个说法可以退休了：它带着目的论的口吻，而且“预算”本身就是一个存量词，正是这个项目要拆掉的那类词。</p>
+  </div>
+</section>
+
+<!-- 六 -->
+<section class="chapter" id="c6">
+  <header class="ch-head"><span class="ch-num">六</span><h2>过去不是存档</h2><p class="ch-sub">回溯性的新误差，以及绕行</p></header>
+  <div class="prose">
+    <p class="claim der">底层持续产生的预测误差在任何时刻都不被储存：它们持续被产生、被上传、在每一层被解释。一个持续的身体偏差本身没有“匮乏”或“焦虑”的内容，这些标签是更高层对同一偏差的翻译，取决于它被挂到哪个解释框架上。</p>
+    <p class="claim der">同理，回想过去从来不是重放。过去事件的表征每次被激活，都在当下的解释生态里重新运行。当下的配置与当年不同，输出就不同，这能产生真实的、新的误差。一段多年前的中性经历，可以在今天产生强烈的误差，不是因为“终于意识到了”，而是因为今天的解释生态把它处理成了不一样的东西。</p>
+    <aside class="note">思想史上的前身：弗洛伊德的 Nachträglichkeit（事后性），经 Laplanche 发展——早年事件当时没有意义，多年后在新的理解框架下才“成为”它后来的样子。</aside>
+  </div>
+  <figure class="lab" id="lab-retro">
+    <p class="lab-title">同一段过去，在不同的解释生态里</p>
+    <div class="lab-view">
+      <div class="mem-scale"><span>刺痛</span><span>温暖</span></div>
+      <div class="mem-list"></div>
+    </div>
+    <div class="lab-side"></div>
+    <figcaption>空心圆是这段记忆上一次被处理时的意义，实心圆是在当前解释生态下运行出的意义，朱红是二者之差，即回溯误差。按“回想”，这一次运行的结果成为新的“上一次”。</figcaption>
+  </figure>
+  <p class="try-h">试试看</p>
+  <ol class="try">
+    <li>把“我不够重要”调高：几乎每一段都向左滑，回溯误差一齐出现。</li>
+    <li>换成“爱常以笨拙的方式出现”：同一组事件，全部改写。</li>
+    <li>注意最后一行：无论怎样调，它都不动。</li>
+  </ol>
+  <div class="prose">
+    <p class="claim spec">最后一行是闪回式的记忆。它的特征恰恰是不被重新处理：带着当时的感官细节、当时的情绪，甚至以“现在正在发生”的时态出现。按这个框架，它不是一份没被改动过的存档，而是一条<strong>绕过当前解释生态</strong>的激活路径——底层线索直接激活表征，不经过高层框架的重新挂载，所以输出和当年一样。静态的外观背后仍然是过程，只不过是绕行的过程。</p>
+    <aside class="note">Brewin 等（2010）的双表征理论，区分了感官绑定的表征和情境化的表征，闪回属于前者。</aside>
+    <p class="claim spec">意象重构一类的疗法，在这个读法下，就是强行让那段表征走一遍当前的解释生态。所以回溯命题需要加一个条件：重处理的前提，是激活经过了当前的框架。哪些激活会经过、哪些会绕行，本身是一个需要解释的变量。</p>
+  </div>
+</section>
+
+<!-- 七 -->
+<section class="chapter" id="c7">
+  <header class="ch-head"><span class="ch-num">七</span><h2>偏好的漂移</h2><p class="ch-sub">二阶的慢变</p></header>
+  <div class="prose">
+    <p class="claim der">偏好先验慢变，但不固定。它们不会直接被证据推翻，而是经由一个二阶机制慢慢改变：每次被调用，偏好先验都被挂到具体的 rollout 空间上；rollout 空间一变——新的维度进入默认采样清单——这一次运行的输出就变了；这些输出在一次次运行中被加权使用，慢慢反过来调整偏好本身。</p>
+    <p class="claim der">调整不是通过反驳，而是通过被使用的方式累积起来的。</p>
+  </div>
+  <figure class="lab" id="lab-drift">
+    <p class="lab-title">核心结构与运行输出</p>
+    <div class="lab-view">
+      <div class="cv"><p class="cv-cap">偏好的核心结构（点线是最初的样子）。点击维度名称，把它加入或移出默认采样清单</p><div class="vals"></div></div>
+      <div class="cv"><p class="cv-cap">与最初相比：核心结构的相似度（靛蓝），决定的一致率（青）</p><canvas class="c-d"></canvas></div>
+      <div class="dils"></div>
+    </div>
+    <div class="lab-side"></div>
+    <figcaption>每一步是一次决定：系统只用默认采样清单里的维度给选项打分，被用来做出决定的维度会被轻微加强。底部是六个固定的测试情境，朱红边表示决定已与最初不同。</figcaption>
+  </figure>
+  <p class="try-h">试试看</p>
+  <ol class="try">
+    <li>让它运行一会儿：两条线都几乎不动。</li>
+    <li>按“扩展默认采样清单”：青线立刻掉下去，靛蓝线却纹丝不动。</li>
+    <li>继续运行：靛蓝线开始缓慢下滑。偏好本身被它的运行方式改变了。</li>
+  </ol>
+  <div class="prose">
+    <p class="claim der">“我的价值观没变”和“我已经不一样了”可以同时为真：前者报告的是核心结构，后者报告的是运行输出。意识层说“我没变”，可能准确地反映了核心，却遮住了运行层面的实际变化。</p>
+    <p class="claim der">更一般地，所有看起来稳定的结构——偏好、高层先验、核心自我表征——在足够长的时间尺度上都是动态稳定，而不是静态稳定。它们的稳定来自被反复以相似的方式运行，每次运行都是一次微小的自我确认。开篇那条线，说的就是这件事。</p>
+  </div>
+</section>
+
+<!-- 八 -->
+<section class="chapter" id="c8">
+  <header class="ch-head"><span class="ch-num">八</span><h2>行为不是单位</h2><p class="ch-sub">表型与机制正交</p></header>
+  <div class="prose">
+    <p class="claim der">同一个表型行为可以由完全不同的动力学产生，不同的行为也可以服务于同一类动力学。机制层的分类和表型层的分类通常是正交的。</p>
+    <aside class="note">行为分析里“形态与功能”的区分，发展精神病理学里的等效性与多效性（Cicchetti 与 Rogosch 1996），都是近亲。这里多走的一步，是追问行为挂在什么样的 rollout 结构和精度配置上。</aside>
+  </div>
+  <figure class="lab stack" id="lab-beh">
+    <p class="lab-title">点击左边的一个人，中断他的行为</p>
+    <div class="lab-view"><div class="beh"></div><div class="beh-out" aria-live="polite"></div></div>
+  </figure>
+  <div class="prose">
+    <p class="claim der">“他有某种驱动、冲动、习惯”是在表型层分类，没有触及机制。机制层要问的是：这个行为挂在什么样的 rollout 结构上？它处理的是哪一层、什么类型的误差？它是在什么精度配置下成为可行出口的？在眼下这个情境里，它挂在哪里？</p>
+    <p class="claim der">哪个行为成为出口，取决于系统可用路径的历史、社会条件、路径的阻力，而不取决于动力本身的性质。“我总是这样”说的不是性格，而是一个反复出现的观察；同样的反复，可能在不同情境下由不同的配置产生。</p>
+  </div>
+</section>
+
+<!-- 九 -->
+<section class="chapter" id="c9">
+  <header class="ch-head"><span class="ch-num">九</span><h2>状态是慢过程</h2><p class="ch-sub">时间尺度、分岔与闪烁</p></header>
+  <div class="prose">
+    <p class="claim der">“没有状态，只有过程”需要补上时间尺度。一个过程如果慢到在快过程看来几乎不变，对快过程来说，它<strong>就是</strong>状态。所以更准确的原则不是消除状态，而是每说一个状态，都标明它在哪个时间尺度上是状态。</p>
+    <aside class="note">协同学里的支配原理：慢变量支配快变量（Haken 1983）。</aside>
+    <p class="claim std">另一个常见的误解是：权重连续变化，输出也就连续变化。在有相互抑制的系统里，参数缓慢漂移可以在某一点上引起输出的突变（分岔），并伴有滞后：翻过去之后，要更大的推力才能翻回来。</p>
+    <p class="claim std">临近翻转时，系统会出现可测的预警：波动变大，扰动之后恢复变慢（临界减速），以及在两个状态之间来回“闪烁”。</p>
+    <aside class="note">Scheffer 等（2009）总结了临界转变的预警信号；van de Leemput 等（2014）在抑郁的起病和缓解之前观察到了临界减速。</aside>
+  </div>
+  <figure class="lab" id="lab-tip">
+    <p class="lab-title">一个解释，两个吸引子</p>
+    <div class="lab-view">
+      <div class="two"><div class="cv"><p class="cv-cap">势能地形与当前的解释（小球）</p><canvas class="c-pot"></canvas></div><div class="cv"><p class="cv-cap">滞后环：证据的倾斜（横）与解释（纵）</p><canvas class="c-hys"></canvas></div></div>
+      <div class="cv"><p class="cv-cap">解释随时间（上）；滚动方差与自相关（下），临近翻转时上升</p><canvas class="c-x"></canvas></div>
+    </div>
+    <div class="lab-side"></div>
+    <figcaption>小球的位置是系统当前的解释，两个谷底是两种稳定的解释。证据的倾斜缓慢改变地形：一侧的谷变浅，直到消失，小球突然滚到另一侧。</figcaption>
+  </figure>
+  <p class="try-h">试试看</p>
+  <ol class="try">
+    <li>按“缓慢扫描”：证据连续变化，解释却在某一刻突然翻转；回程时，翻回来的位置不同，这就是滞后。</li>
+    <li>调高噪声：翻转之前，小球开始在两个谷之间来回闪烁。</li>
+    <li>把扫描速度调快：慢变量不再“慢”，滞后环被扯得变形，“状态”这个描述开始失效。</li>
+  </ol>
+  <div class="prose">
+    <p class="claim der">“忽然看懂了”“一夜之间不爱了”这类体验是真实的，在这个框架里完全说得通：底下是缓慢的权重漂移，上面是突然的翻转。所以“解释切换从来不是瞬时的”需要改成：权重的重分配是连续的，主导解释的更替可以是突然的。</p>
+  </div>
+</section>
+
+<!-- 十 -->
+<section class="chapter" id="c10">
+  <header class="ch-head"><span class="ch-num">十</span><h2>往前推</h2><p class="ch-sub">精度的拓扑与时序</p></header>
+  <div class="prose">
+    <p>回头看各章，起点是精度的<strong>量</strong>：高低、振幅、预算。可每一章挖下去，起决定作用的变量都变成了：信号在什么时刻、经由什么路径、到达哪一层。</p>
+    <ul>
+      <li>预警回路里，关键是 routing 相对于唤醒曲线的时机，以及自产信号有没有被标记为自产。</li>
+      <li>哀悼里，关键是哪些线索在哪个模型下被处理过，以及有没有一个高层能同时接住两边。</li>
+      <li>回溯里，关键是激活经过了、还是绕过了当前的解释生态。</li>
+    </ul>
+    <p class="claim der">所以下一步的方向是<strong>精度的拓扑与时序</strong>：不只问“这个先验的精度有多高”，还要问“支撑它的信号走的是哪条路、在哪一刻被截断、有没有被重复计数”。这是第三章那条原则的推广：生成模型里的因果，要经过某种输入信号。</p>
+    <h3>可检验的命题</h3>
+    <p>下面每一条都写明了“如果对，应当看到什么”和“什么会推翻它”。一个框架如果什么都能解释，它就什么也没有解释。</p>
+  </div>
+  <ol class="props">
+    <li class="claim spec"><h4>自产的证据需要被标记</h4><p><span class="k">如果对</span>自我诱发的唤醒被衰减得越少，预警回路越容易自我加强；焦虑的维持应与内感受层面感觉衰减的减弱相关。</p><p><span class="k">什么会推翻它</span>感觉衰减正常与减弱的人，在回避学习中表现出同样的先验增长。</p><a class="back" href="#c3">回到第三章</a></li>
+    <li class="claim spec"><h4>routing 的时机决定预警的走向</h4><p><span class="k">如果对</span>控制身体反应性之后，routing 相对唤醒曲线发生得越早，预警先验越容易跨过临界点，进入自我加强。</p><p><span class="k">什么会推翻它</span>预警的增长只取决于反应强度，与 routing 的时机无关。</p><a class="back" href="#c3">回到第三章</a></li>
+    <li class="claim spec"><h4>哀悼的痛苦来自两个高精度假设的不相容</h4><p><span class="k">如果对</span>痛苦的峰值应随“她在”的线索预测强度和丧失的确定性一起上升。丧失不确定的“模糊丧失”应表现为另一种形态：峰值较低，但持续更久、难以收束，因为“她不在”的精度不足以驱动修订。</p><p><span class="k">什么会推翻它</span>模糊丧失与确定丧失有同样的峰值和同样的收束速度。</p><a class="back" href="#c4">回到第四章</a></li>
+    <li class="claim spec"><h4>哀悼的时长部分由线索空间的遍历决定</h4><p><span class="k">如果对</span>纪念日类线索的“第一次”应出现明显的高峰；移走线索会降低近期的强度，但增加日后的意外复燃。</p><p><span class="k">什么会推翻它</span>复燃与线索是否被回避过无关。</p><a class="back" href="#c4">回到第四章</a></li>
+    <li class="claim der"><h4>竞争的结束可以是整合，而不是一方胜出</h4><p><span class="k">如果对</span>持续联结形成之前，应先出现一段“她在”与“她不在”交替更频繁的时期：整合程度处在中间时，翻转反而最多。</p><p><span class="k">什么会推翻它</span>持续联结的形成与此前的交替频率无关。</p><a class="back" href="#c4">回到第四章</a></li>
+    <li class="claim spec"><h4>崩塌后的敏感性是局部的</h4><p><span class="k">如果对</span>敏感性的升高集中在原先由崩塌的先验负责预测的领域。</p><p><span class="k">什么会推翻它</span>敏感性在无关领域同样升高，且升高总量与释放的精度相当（这时守恒说更好）。</p><a class="back" href="#c5">回到第五章</a></li>
+    <li class="claim spec"><h4>不随重新解释而改变的记忆，走的是绕行路径</h4><p><span class="k">如果对</span>对重新评价不敏感的记忆，应更多被低层的感官线索直接诱发，较少被语义线索诱发；成功的意象重构会改变这个比例。</p><p><span class="k">什么会推翻它</span>闪回式记忆与普通记忆被语义线索诱发的比例相同。</p><a class="back" href="#c6">回到第六章</a></li>
+    <li class="claim der"><h4>偏好沿采样清单漂移</h4><p><span class="k">如果对</span>生活环境改变之后，决定的变化应先于自我报告的价值观变化出现。</p><p><span class="k">什么会推翻它</span>价值观的自我报告与决定同步变化，或者先于决定变化。</p><a class="back" href="#c7">回到第七章</a></li>
+    <li class="claim spec"><h4>闪烁与临界减速预示解释框架的转变</h4><p><span class="k">如果对</span>在哀悼的转折、信念的改变、关系的结束之前，日常体验里两种解释的交替频率和自相关应先行上升。</p><p><span class="k">什么会推翻它</span>转变之前没有任何可测的预警信号。</p><a class="back" href="#c9">回到第九章</a></li>
+    <li class="claim der"><h4>默认精度配置是参数，不是常量</h4><p><span class="k">如果对</span>上面每一条的效应量都应随个体的默认精度配置变化；把它当作常量的研究会得到互相矛盾的结果。</p><p><span class="k">什么会推翻它</span>效应量在个体之间高度一致。</p></li>
+  </ol>
+
+  <div class="prose">
+    <h3>拆词器</h3>
+    <p>这个项目的方法可以压成一个习惯：遇到一个看起来静态的词，问它是哪个过程的缩写，再把中间被跳过的信号环节补回来。在下面输入一句话，看看它可以怎样被打开。</p>
+  </div>
+  <div class="unpack" id="unpack">
+    <input type="text" placeholder="例如：我一想到要见他就被触发了" aria-label="输入一句描述心理状态的话">
+    <div class="chips" aria-label="示例"></div>
+    <div class="unpack-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 附 -->
+<section class="chapter" id="ref">
+  <header class="ch-head"><span class="ch-num">附</span><h2>术语与文献</h2></header>
+  <details class="gloss" open>
+    <summary>术语表</summary>
+    <dl>
+      <dt>预测加工</dt><dd>把感知、行动和认知看作分层预测的理论框架：上层预测下层，下层回传预测误差。英文 predictive processing，简称 PP。</dd>
+      <dt>精度</dt><dd>方差的倒数，表示一个信号被认为有多可靠，决定了误差对信念的影响有多大。常被解读为注意。</dd>
+      <dt>预测误差</dt><dd>预测与输入之差。</dd>
+      <dt>先验、后验</dt><dd>看到输入之前的信念，与结合输入之后的信念。</dd>
+      <dt>偏好先验</dt><dd>关于“希望处在什么样的状态”的先验，主动推理用它来评价行动的后果。</dd>
+      <dt>rollout</dt><dd>对可能轨迹的内部模拟。这里借用规划与强化学习的用语。</dd>
+      <dt>policy</dt><dd>一串行动的方案。主动推理里按期望自由能来评价。</dd>
+      <dt>期望自由能</dt><dd>评价一个 policy 的量，大致综合了“结果是否符合偏好”和“能否减少不确定”。</dd>
+      <dt>γ（策略精度）</dt><dd>系统对自己行动模型的信心。γ 低时，习惯占上风。</dd>
+      <dt>波动性</dt><dd>对“某个量变化得有多快”的估计。稳定地相信世界多变，会让先验精度变低、学习变快。</dd>
+      <dt>解释生态</dt><dd>某一时刻并行运行的全部解释、它们各自的精度，以及它们之间的关系。</dd>
+      <dt>routing</dt><dd>本项目用语：rollout 的采样被引向别处。</dd>
+      <dt>截尾采样</dt><dd>本项目用语：采样的停止规则依赖于正在累积的证据本身，于是先验只能看到数据的一部分。</dd>
+      <dt>自产证据</dt><dd>本项目用语：由先验自己经由身体或行动制造出来、又被当作外来证据回流的信号。</dd>
+      <dt>线索空间</dt><dd>所有能重新激活某组表征的线索。遍历，指它们在新的配置下被逐一经历。</dd>
+      <dt>绕行激活</dt><dd>本项目用语：表征被底层线索直接激活，不经过当前解释框架的重新处理。</dd>
+      <dt>默认采样清单</dt><dd>rollout 默认会考虑的维度集合。</dd>
+      <dt>临界减速</dt><dd>系统接近临界转变时，扰动之后恢复变慢的现象。</dd>
+      <dt>闪烁</dt><dd>系统在临界转变之前，在两个状态之间反复跳动。</dd>
+    </dl>
+  </details>
+  <details class="gloss">
+    <summary>参考文献</summary>
+    <ol class="refs">
+      <li>Arntz, A., Rauner, M., &amp; van den Hout, M. (1995). “If I feel anxious, there must be danger”: Ex-consequentia reasoning in inferring danger in anxiety disorders. <i>Behaviour Research and Therapy</i>, 33(8), 917–925.</li>
+      <li>Blakemore, S.-J., Wolpert, D. M., &amp; Frith, C. D. (1998). Central cancellation of self-produced tickle sensation. <i>Nature Neuroscience</i>, 1, 635–640.</li>
+      <li>Bonanno, G. A., et al. (2002). Resilience to loss and chronic grief: A prospective study from preloss to 18-months postloss. <i>Journal of Personality and Social Psychology</i>, 83(5), 1150–1164.</li>
+      <li>Brewin, C. R., Gregory, J. D., Lipton, M., &amp; Burgess, N. (2010). Intrusive images in psychological disorders. <i>Psychological Review</i>, 117(1), 210–232.</li>
+      <li>Cicchetti, D., &amp; Rogosch, F. A. (1996). Equifinality and multifinality in developmental psychopathology. <i>Development and Psychopathology</i>, 8(4), 597–600.</li>
+      <li>Clark, A. (2016). <i>Surfing Uncertainty: Prediction, Action, and the Embodied Mind</i>. Oxford University Press.</li>
+      <li>Craske, M. G., Treanor, M., Conway, C. C., Zbozinek, T., &amp; Vervliet, B. (2014). Maximizing exposure therapy: An inhibitory learning approach. <i>Behaviour Research and Therapy</i>, 58, 10–23.</li>
+      <li>Feldman, H., &amp; Friston, K. J. (2010). Attention, uncertainty, and free-energy. <i>Frontiers in Human Neuroscience</i>, 4, 215.</li>
+      <li>Friston, K. (2010). The free-energy principle: A unified brain theory? <i>Nature Reviews Neuroscience</i>, 11, 127–138.</li>
+      <li>Friston, K., FitzGerald, T., Rigoli, F., Schwartenbeck, P., O’Doherty, J., &amp; Pezzulo, G. (2016). Active inference and learning. <i>Neuroscience &amp; Biobehavioral Reviews</i>, 68, 862–879.</li>
+      <li>Haken, H. (1983). <i>Synergetics: An Introduction</i> (3rd ed.). Springer.</li>
+      <li>Hesp, C., Smith, R., Parr, T., Allen, M., Friston, K. J., &amp; Ramstead, M. J. D. (2021). Deeply felt affect: The emergence of valence in deep active inference. <i>Neural Computation</i>, 33(2), 398–446.</li>
+      <li>Hohwy, J. (2013). <i>The Predictive Mind</i>. Oxford University Press.</li>
+      <li>Hohwy, J., Roepstorff, A., &amp; Friston, K. (2008). Predictive coding explains binocular rivalry: An epistemological review. <i>Cognition</i>, 108(3), 687–701.</li>
+      <li>Jardri, R., &amp; Denève, S. (2013). Circular inferences in schizophrenia. <i>Brain</i>, 136(11), 3227–3241.</li>
+      <li>Klass, D., Silverman, P. R., &amp; Nickman, S. L. (Eds.). (1996). <i>Continuing Bonds: New Understandings of Grief</i>. Taylor &amp; Francis.</li>
+      <li>Laplanche, J., &amp; Pontalis, J.-B. (1967). <i>Vocabulaire de la psychanalyse</i>. Presses Universitaires de France.</li>
+      <li>Mathys, C., Daunizeau, J., Friston, K. J., &amp; Stephan, K. E. (2011). A Bayesian foundation for individual learning under uncertainty. <i>Frontiers in Human Neuroscience</i>, 5, 39.</li>
+      <li>O’Connor, M.-F. (2022). <i>The Grieving Brain</i>. HarperOne.</li>
+      <li>Scheffer, M., et al. (2009). Early-warning signals for critical transitions. <i>Nature</i>, 461, 53–59.</li>
+      <li>Seth, A. K. (2013). Interoceptive inference, emotion, and the embodied self. <i>Trends in Cognitive Sciences</i>, 17(11), 565–573.</li>
+      <li>Shear, M. K. (2015). Complicated grief. <i>New England Journal of Medicine</i>, 372, 153–160.</li>
+      <li>Shpiro, A., Moreno-Bote, R., Rubin, N., &amp; Rinzel, J. (2009). Balance between noise and adaptation in competition models of perceptual bistability. <i>Journal of Computational Neuroscience</i>, 27, 37–54.</li>
+      <li>Stroebe, M., &amp; Schut, H. (1999). The dual process model of coping with bereavement. <i>Death Studies</i>, 23(3), 197–224.</li>
+      <li>van de Leemput, I. A., et al. (2014). Critical slowing down as early warning for the onset and termination of depression. <i>PNAS</i>, 111(1), 87–92.</li>
+    </ol>
+  </details>
+  <details class="gloss">
+    <summary>关于这些模型</summary>
+    <div class="prose">
+      <p>所有模型都在你的浏览器里实时计算，没有预先录好的动画。它们是最小的玩具模型：参数少、刻意简化，目的是让论断的结构看得见、能被推翻，而不是拟合任何数据。模型里的数字只有相对意义。</p>
+      <p>每个模型的方程和参数写在仓库的 <a href="https://github.com/wanglu2016/zhiyou-guocheng/blob/main/docs/%E6%A8%A1%E5%9E%8B%E8%AF%B4%E6%98%8E.md">docs/模型说明.md</a> 里，命题与预测整理在 <a href="https://github.com/wanglu2016/zhiyou-guocheng/blob/main/docs/%E5%91%BD%E9%A2%98%E4%B8%8E%E9%A2%84%E6%B5%8B.md">docs/命题与预测.md</a>。欢迎提出反例。</p>
+    </div>
+  </details>
+</section>
+
+<footer class="foot">
+  <p>只有过程：预测加工的动力学实验室。源代码与离线版在 <a href="https://github.com/wanglu2016/zhiyou-guocheng">github.com/wanglu2016/zhiyou-guocheng</a>。</p>
+  <p>本页不提供医疗或心理治疗建议。文中涉及的临床概念只用于说明理论结构。</p>
+</footer>
+
+</main>
+</div>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/hero.js"></script>
+<script src="assets/js/ch1-weighting.js"></script>
+<script src="assets/js/ch2-regimes.js"></script>
+<script src="assets/js/ch3-alarm.js"></script>
+<script src="assets/js/ch4-grief.js"></script>
+<script src="assets/js/ch5-collapse.js"></script>
+<script src="assets/js/ch6-retro.js"></script>
+<script src="assets/js/ch7-drift.js"></script>
+<script src="assets/js/ch8-behavior.js"></script>
+<script src="assets/js/ch9-tipping.js"></script>
+<script src="assets/js/ch10-unpack.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/* 思源宋体、思源黑体（Noto Serif/Sans CJK SC）按页面用字裁剪。许可：SIL Open Font License 1.1，见 OFL.txt */
+@font-face{font-family:"PD Serif";font-weight:400;font-style:normal;font-display:swap;src:url("serif-400.woff2") format("woff2");}
+@font-face{font-family:"PD Serif";font-weight:700;font-style:normal;font-display:swap;src:url("serif-700.woff2") format("woff2");}
+@font-face{font-family:"PD Serif";font-weight:900;font-style:normal;font-display:swap;src:url("serif-900.woff2") format("woff2");}
+@font-face{font-family:"PD Sans";font-weight:400;font-style:normal;font-display:swap;src:url("sans-400.woff2") format("woff2");}
+@font-face{font-family:"PD Sans";font-weight:500;font-style:normal;font-display:swap;src:url("sans-500.woff2") format("woff2");}
